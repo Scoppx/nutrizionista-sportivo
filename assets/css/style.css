@@ -6,18 +6,43 @@
   src: url('/nutrizionista-sportivo/assets/fonts/inter-variable.woff2') format('woff2-variations');
 }
 
+/* Fraunces al posto di Editorial New (proprietario), come suggerisce DESIGN.md:
+   serif ad alto contrasto, usato solo per i titoli grandi. */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/nutrizionista-sportivo/assets/fonts/fraunces-variable.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/nutrizionista-sportivo/assets/fonts/fraunces-variable-italic.woff2') format('woff2-variations');
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 html { -webkit-text-size-adjust: 100%; }
 img, picture, video { display: block; max-width: 100%; }
 
+/* Palette da DESIGN.md (stile Oura): carta crema come fondo, stone come neutro
+   di lavoro, un solo blu per l'azione principale, toni terra solo per fasce. */
 :root {
-  --bg: #fbfbfa;
-  --bg-alt: #f2f2f0;
-  --ink: #16181a;
-  --ink-soft: #6a6f73;
-  --accent: #e2542a;
-  --line: #e7e7e4;
+  --bg: #f7f1e8;        /* canvas */
+  --bg-alt: #ffffff;    /* surface: card e superfici rialzate */
+  --ink: #1c1b1a;
+  --ink-soft: #4a4741;  /* stone: testo secondario, bottoni secondari */
+  --accent: #2a72de;    /* action blue: solo CTA principale */
+  --line: #e1dcd3;      /* hairline */
+  --clay: #6b443d;
+  --gold-soft: #ddaa61;
+  --sage-pale: #ced4b8;
+  --band: #19191c;      /* ink-band-soft: metodo e footer */
+  --mute: #a8a5a0;
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --wrap: 1080px;
   --gap: clamp(1.25rem, 4vw, 2.5rem);
 }
@@ -25,13 +50,14 @@ img, picture, video { display: block; max-width: 100%; }
 body {
   background: var(--bg);
   color: var(--ink);
-  font: 400 17px/1.6 'Inter', system-ui, -apple-system, sans-serif;
+  font: 400 18px/1.5 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-h1, h2, h3 { font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
-h1 { font-size: clamp(2.4rem, 7vw, 4rem); }
-h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
-h3 { font-size: 1.15rem; }
+h1, h2 { font-family: var(--serif); font-weight: 300; letter-spacing: 0; line-height: 1.08; }
+h3 { font-weight: 500; letter-spacing: 0; line-height: 1.25; }
+h1 { font-size: clamp(2.8rem, 8vw, 5.25rem); }
+h2 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
+h3 { font-size: 1.2rem; }
 p { max-width: 62ch; }
 
 .wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
@@ -39,29 +65,30 @@ p { max-width: 62ch; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 99; }
 
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--ink-soft); outline-offset: 3px; border-radius: 4px; }
 
 .site-header { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 50; }
 .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .7rem 0; }
-.logo { font-weight: 700; letter-spacing: .04em; text-decoration: none; color: var(--ink); }
+.logo { font-family: var(--serif); font-size: 1.25rem; font-weight: 400; text-decoration: none; color: var(--ink-soft); }
 .site-header nav { display: flex; align-items: center; gap: 1.25rem; }
 /* .nav-links esiste solo per poter staccare i tre link di testo dal bottone
    Scrivimi sotto i 900px (vedi media query sotto): sopra i 900px resta
    trasparente al layout, cosi' il nav si comporta come un'unica riga flex
    identica a prima. */
 .nav-links { display: contents; }
-.site-header nav a:not(.btn) { color: var(--ink-soft); text-decoration: none; font-size: .95rem; }
-.site-header nav a:not(.btn):hover, .site-header nav a:not(.btn)[aria-current="page"] { color: var(--ink); }
+.site-header nav a:not(.btn) { color: var(--ink-soft); text-decoration: none; font-size: .9rem; }
+.site-header nav a:not(.btn):hover, .site-header nav a:not(.btn)[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 
-.btn { display: inline-block; padding: .7rem 1.2rem; border-radius: 99px; font-weight: 700; text-decoration: none; }
-/* colore ink, non bianco: bianco su --accent rende un contrasto di 3,79:1,
-   sotto la soglia 4,5:1 richiesta da WCAG 2 AA per testo di questa dimensione */
-.btn-accent { background: var(--accent); color: var(--ink); }
-.btn-ink { background: var(--ink); color: #fff; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: .75rem 1.4rem; border-radius: 9999px; font-size: 1rem; font-weight: 600; line-height: 1; text-decoration: none; }
+/* testo bianco sul blu d'azione: contrasto 4,6:1, sopra la soglia 4,5:1 di
+   WCAG 2 AA per testo di questa dimensione */
+.btn-accent { background: var(--accent); color: #fff; }
+.btn-ink { background: var(--ink-soft); color: #fff; }
 
-.site-footer { border-top: 1px solid var(--line); margin-top: 4rem; padding: 2.5rem 0; color: var(--ink-soft); font-size: .9rem; }
+.site-footer { margin-top: 4rem; padding: 3rem 0; background: var(--band); color: var(--mute); font-size: .9rem; }
 .site-footer p + p { margin-top: .35rem; }
-.site-footer a { color: var(--ink); }
+.site-footer a, .site-footer strong { color: #fff; }
+.site-footer :focus-visible { outline-color: #fff; }
 
 /* 899.98px, non 900px: a esattamente 900px questa regola e le min-width:900px
    sotto (hero-grid, cards, due-colonne) matcherebbero entrambe, lasciando il
@@ -83,20 +110,20 @@ p { max-width: 62ch; }
   }
 }
 
-.hero { padding: clamp(2.5rem, 8vw, 5.5rem) 0; }
+.hero { padding: clamp(3rem, 9vw, 6.5rem) 0; }
 .hero-grid { display: grid; gap: var(--gap); align-items: center; }
-.eyebrow { font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 1rem; }
-.hero h1 em { font-style: normal; color: var(--accent); }
-.lead { font-size: 1.15rem; color: var(--ink-soft); margin-top: 1.25rem; }
+.eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin-bottom: 1.25rem; }
+.hero h1 em { font-style: italic; color: var(--clay); }
+.lead { font-family: var(--serif); font-weight: 300; font-size: clamp(1.2rem, 2.4vw, 1.4rem); line-height: 1.3; color: var(--ink-soft); margin-top: 1.5rem; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-.hero-media img { width: 100%; height: auto; border-radius: 16px; object-fit: cover; }
+.hero-media img { width: 100%; height: auto; border-radius: 24px; object-fit: cover; }
 
 @media (min-width: 900px) {
   .hero-grid { grid-template-columns: 1.1fr .9fr; }
 }
 
-.sezione { padding: clamp(3rem, 9vw, 6rem) 0; }
-.sezione > h2 { margin-bottom: 2rem; }
+.sezione { padding: clamp(3.5rem, 10vw, 7rem) 0; }
+.sezione > h2 { margin-bottom: 2.25rem; }
 
 /* senza questo, /#contatti (link del footer e del nav) atterra con l'intestazione
    sotto l'header sticky. Due valori perche' sotto i 900px l'header e' alto il
@@ -109,21 +136,27 @@ section[id] { scroll-margin-top: 8rem; }
 }
 
 .cards { display: grid; gap: 1.25rem; }
-.card { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; }
+.card { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 24px; padding: 1.5rem; }
 .card h3 { margin-bottom: .5rem; }
 .card p { color: var(--ink-soft); }
-.prezzo { margin-top: 1rem; font-weight: 700; color: var(--ink); }
+.prezzo { margin-top: 1rem; font-weight: 600; color: var(--ink); }
+.cards + p { margin-top: 1.75rem; }
 
 .due-colonne { display: grid; gap: var(--gap); align-items: center; }
-.due-colonne img { border-radius: 16px; }
-.credenziali { margin: 1.25rem 0; padding-left: 1.1rem; color: var(--ink-soft); }
+.due-colonne img { border-radius: 24px; }
+.credenziali { margin: 1.25rem 0 1.75rem; padding-left: 1.1rem; color: var(--ink-soft); }
 
-.faq details { border-bottom: 1px solid var(--line); padding: 1rem 0; }
-.faq summary { cursor: pointer; font-weight: 700; }
+/* fascia a colore pieno (salvia) per spezzare il ritmo crema, come le fasce
+   terra di DESIGN.md: superficie, mai bottone */
+#chi-seguo { background: var(--sage-pale); border-radius: 24px; padding: clamp(2.5rem, 7vw, 4.5rem) clamp(1.5rem, 5vw, 4rem); }
+#chi-seguo h2 { margin-bottom: 1rem; }
+
+.faq details { border-bottom: 1px solid var(--line); padding: 1.1rem 0; }
+.faq summary { cursor: pointer; font-weight: 500; }
 .faq p { margin-top: .6rem; color: var(--ink-soft); }
 
 .contatti address { font-style: normal; color: var(--ink-soft); margin: 1.5rem 0; }
-.contatti img { border-radius: 14px; }
+.contatti img { border-radius: 24px; }
 
 @media (min-width: 900px) {
   .cards { grid-template-columns: repeat(3, 1fr); }
@@ -142,7 +175,7 @@ section[id] { scroll-margin-top: 8rem; }
   .js .rv, .js .rv.in { opacity: 1; transform: none; transition: none; }
 }
 
-.metodo { background: var(--ink); color: #fff; }
+.metodo { background: var(--band); color: #fff; }
 .metodo-track { display: none; }
 .js .metodo-track { display: block; height: 300vh; position: relative; }
 .js .metodo-fallback-blocco { display: none; }
@@ -150,7 +183,7 @@ section[id] { scroll-margin-top: 8rem; }
 .metodo-fallback-blocco { padding: 3rem 0; }
 .metodo-fallback-blocco .metodo-label { margin-bottom: 1.25rem; }
 .metodo-fallback { list-style: none; display: grid; gap: 2rem; }
-.metodo-fallback h3 { color: var(--accent); }
+.metodo-fallback h3 { font-family: var(--serif); font-weight: 300; font-size: 1.6rem; color: var(--gold-soft); }
 
 .metodo-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .metodo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s linear; }
@@ -159,8 +192,8 @@ section[id] { scroll-margin-top: 8rem; }
 .metodo-cap { position: absolute; inset: auto 0 0 0; padding: clamp(1.5rem, 5vw, 3.5rem); background: linear-gradient(transparent, rgba(0,0,0,.85)); }
 /* .metodo-label ("Il metodo") resta bianco/neutro in entrambe le rese: l'accento
    è sul numero del passo (.metodo-titolo qui, .metodo-fallback h3 sopra), non sull'eyebrow. */
-.metodo-label { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 400; }
-.metodo-titolo { margin: .5rem 0; font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--accent); }
+.metodo-label { font-family: inherit; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+.metodo-titolo { margin: .5rem 0; font-family: var(--serif); font-weight: 300; font-size: clamp(2rem, 4.5vw, 2.8rem); color: var(--gold-soft); }
 .metodo-testo { color: rgba(255,255,255,.85); }
 
 .metodo-dots { position: absolute; right: 1.25rem; top: 50%; translate: 0 -50%; list-style: none; padding: 0; display: grid; gap: .5rem; }
@@ -181,4 +214,4 @@ section[id] { scroll-margin-top: 8rem; }
 
 .footer-nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; }
 .testo p { margin-top: 1rem; }
-.testo h2 { margin-top: 2rem; font-size: 1.3rem; }
+.testo h2 { margin-top: 2rem; font-size: 1.6rem; }
