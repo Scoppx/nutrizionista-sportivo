@@ -2,6 +2,10 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
+  <!-- GitHub Pages ignora site/_headers: queste due righe portano CSP e referrer nella pagina.
+       frame-ancestors e X-Frame-Options non funzionano via meta, restano solo in _headers. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-placeholder>Pagina non trovata — Dott. Davide Samaritani</title>
   <meta name="description" content="La pagina cercata non esiste o è stata spostata.">
